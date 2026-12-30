@@ -1,95 +1,39 @@
-# 📰 Fake News Detection using Machine Learning (NLP)
+# How much can a headline tell us?
 
-## 📌 Overview
-Fake news on digital platforms can mislead people and influence public opinion.  
-This project implements a **Fake News Detection system** using **Machine Learning and Natural Language Processing (NLP)** to classify news headlines as **REAL** or **FAKE**.
+This experiment predicts the binary labels in FakeNewsNet from headline text alone. It cannot verify a claim against evidence. The interesting result is that two models with almost identical accuracy make very different mistakes.
 
-The focus of this project is to understand the **complete NLP pipeline** — from text preprocessing to model evaluation and visualization.
+## Results
 
----
+On 4,319 held-out titles, including 1,039 labelled FAKE and 3,280 labelled REAL, the models produced the following scores.
 
-## 🎯 Problem Statement
-To build a machine learning model that can automatically identify whether a given news headline is **real or fake** using textual features.
+| TF-IDF classifier | Accuracy | Macro-F1 | FAKE recall | REAL titles flagged as FAKE |
+|---|---:|---:|---:|---:|
+| Majority baseline | 75.94% | 0.4316 | 0% | 0 |
+| Multinomial Naive Bayes | 82.10% | 0.6719 | 30.51% | 51 |
+| Class-balanced logistic regression | 82.01% | 0.7663 | 70.74% | 473 |
 
----
+Logistic regression found 735 of the 1,039 FAKE-labelled titles, compared with 317 for Naive Bayes. It also flagged 422 more REAL-labelled titles. A review team would need to weigh the cost of missed items against the time spent checking false alarms.
 
-## 📊 Dataset
-The dataset is sourced from **Kaggle (FakeNewsNet)**.
+## Reproduce
 
-### Columns used:
-- **title** → News headline text (input feature)
-- **real** → Label  
-  - `1` → REAL news  
-  - `0` → FAKE news  
+Run from the repository root in a fresh Python 3.12 environment.
 
-Only the **headline text** was used to keep the model simple, fast, and interpretable.
+```bash
+python -m pip install -r requirements.txt
+python -m unittest -v
+python src/model.py
+```
 
----
+Add `--plot` to display the confusion matrices. The script reads [the bundled archive](dataset.zip) directly. No extraction is needed.
 
-## 🧠 Approach
-1. Loaded the dataset using **Pandas**
-2. Selected news headlines as input features
-3. Converted text data into numerical form using **TF-IDF Vectorization**
-4. Split the data into training and testing sets
-5. Trained a **Naive Bayes classifier** for text classification
-6. Evaluated the model using:
-   - Accuracy
-   - Precision
-   - Recall
-   - F1-score
-7. Visualized results using a **Confusion Matrix**
+## Evaluation design
 
----
+1. Read the title and label from 23,196 rows. Normalize case and whitespace for duplicate detection. Drop ambiguous title groups with conflicting labels, then retain one row per remaining title.
+2. Stratify the 21,593 retained rows by label into 17,274 training and 4,319 test examples with seed 42. The [tests](test_model.py) verify zero normalized-title overlap.
+3. Fit each TF-IDF vocabulary on the training data only. Use the same test titles for all three models. Matrices use actual labels as rows, predictions as columns, ordered FAKE then REAL.
 
-## 🛠️ Technologies Used
-- Python
-- Pandas
-- scikit-learn
-- TF-IDF Vectorization (NLP)
-- Matplotlib
-- Seaborn
+A random split can still share publishers, topics and near-duplicate stories across sets. A stronger follow-up would hold out entire publishers and measure how much performance transfers to new sources.
 
----
+## Attribution
 
-## 📈 Results
-- Achieved an accuracy of approximately **82%**
-- The model performs very well in identifying **real news**
-- Fake news recall is comparatively lower due to **class imbalance**, reflecting real-world challenges in NLP classification tasks
-
-The goal of this project is **learning and interpretability**, not over-optimizing accuracy.
-
----
-
-## 📊 Visualization
-- A **Confusion Matrix** was used to visualize classification performance
-- Clearly highlights correct and incorrect predictions
-- Helps analyze model bias toward real news
-
----
-
-## ▶️ How to Run the Project
-
-- 1. Install dependencies:
-   pip install -r requirements.txt
-- 2.Run the model:
-  python src/model.py
-
-## 📚 Key Learnings
-- Text data must be transformed into numerical features before applying ML models
-- TF-IDF helps capture the importance of words in documents
-- Accuracy alone is not sufficient for classification problems
-- Confusion matrices provide deeper insights into model performance
-- Real-world datasets often suffer from class imbalance
-
-## 🔮 Future Improvements
-- Use full news articles instead of only headlines
-- Handle class imbalance using resampling techniques
-- Experiment with advanced classifiers like Logistic Regression or SVM
-- Deploy the model as a web application
-
-## Author
-**Rahul Teja Kotta**
-B.Tech CSE (Artificial Intelligence)
-
-## License
-This project is open-source and intended for educational and learning purposes.
+Rahul Teja Kotta · B.Tech CSE (Artificial Intelligence). The original project identifies the bundled dataset as FakeNewsNet from Kaggle.
