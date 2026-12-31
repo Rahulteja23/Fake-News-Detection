@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headline lab · Model explorer</title>
+<style>
+:root{color-scheme:light;--ink:#122d30;--muted:#46605e;--line:#c6d1ca;--positive:#89e4ce;--negative:#ffaf86}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:30px 38px}
+header,footer,.row,.scale,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:720;letter-spacing:-.7px}
+.mark{display:grid;grid-template-columns:repeat(4,5px);align-items:center;gap:3px}
+.mark i{display:block;background:#00765d;height:14px;border-radius:4px}
+.mark i:nth-child(2){height:28px}.mark i:nth-child(3){height:21px}.mark i:nth-child(4){height:9px}
+a{color:inherit;text-underline-offset:4px;font-weight:550;font-size:14px}
+h1{font:normal clamp(38px,5.2vw,63px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:33px 0 10px}
+.sub{color:var(--muted);margin:0 0 30px;max-width:790px}
+.grid{display:grid;grid-template-columns:1fr 1.04fr;gap:22px}
+section,form{border-radius:16px;padding:28px;min-width:0}
+form{background:#fff;border:1px solid #d6dcd6;display:flex;flex-direction:column;justify-content:space-between;gap:17px}
+section{background:var(--ink);color:white;min-height:372px}
+label,.small,#count,.scale,footer{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+#count,footer{font-weight:400;color:var(--muted);letter-spacing:0}
+textarea{resize:vertical;display:block;border:1px solid var(--line);font:normal 24px/1.28 Georgia,serif;background:#fafbf8;color:var(--ink);border-radius:10px;padding:17px;width:100%;min-height:144px}
+button{font:inherit;cursor:pointer;border:0}
+button:disabled{opacity:.6;cursor:progress}
+:focus-visible{outline:3px solid #319e93;outline-offset:3px}
+.toolbar{gap:8px;justify-content:flex-start;flex-wrap:wrap}
+.toolbar button{color:var(--muted);font-size:13px;border:1px solid #d7dfd8;background:transparent;padding:6px 11px;border-radius:30px}
+.toolbar button:hover{background:#f1f5ef}
+#run{display:flex;justify-content:space-between;background:#006a55;color:white;text-align:left;font-weight:650;border-radius:9px;padding:14px 17px}
+#run:hover{background:#005746}
+.small{color:#bcd0cc}
+#label{font:normal 39px/1.2 Georgia,serif;margin-top:3px}
+#margin{font:15px/1.6 ui-monospace,monospace}
+#note{font-size:14px;color:#c3d8d4;line-height:1.5;margin:10px 0 16px}
+.scale{color:var(--positive);font-size:11px;border-top:1px solid #3a5355;padding:14px 0 5px}
+.scale span:first-child{color:var(--negative)}
+.item{display:grid;grid-template-columns:27% 1fr 65px;align-items:center;gap:9px;font-size:14px;line-height:29px}
+.item span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.item b{font:14px ui-monospace,monospace;text-align:right}
+.track{height:100%;position:relative;background:linear-gradient(to right,transparent 49.65%,#738987 49.65%,#738987 50.35%,transparent 50.35%)}
+.bar{height:9px;position:absolute;top:calc(50% - 4px);border-radius:2px}
+footer{margin:24px 0 0;border-top:1px solid var(--line);padding-top:16px;text-transform:none;flex-wrap:wrap}
+@media(max-width:800px){main{padding:22px 18px}.grid{grid-template-columns:1fr}section,form{padding:20px}section{min-height:320px}textarea{font-size:21px}h1{margin-top:24px}.item{font-size:13px;grid-template-columns:30% 1fr 58px}}
+</style>
+</head>
+<body>
+<main>
+  <header><div class="brand"><span aria-hidden="true" class="mark"><i></i><i></i><i></i><i></i></span>Headline lab</div><a href="/docs">API docs →</a></header>
+  <h1>Which words drive the prediction?</h1>
+  <p class="sub">Change a headline and compare the strongest word contributions. The model predicts a dataset label from wording alone. It cannot verify facts.</p>
+  <div class="grid">
+    <form id="form">
+      <div class="row"><label for="headline">Headline</label><span id="count"></span></div>
+      <textarea id="headline" required maxlength="300" spellcheck="false">City council announces new public park after months of debate</textarea>
+      <div class="toolbar"><button type="button" data-example="0">City news</button><button type="button" data-example="1">Rumour</button><button type="button" data-example="2">Unknown words</button></div>
+      <button id="run" type="submit">Run prediction <span aria-hidden="true">→</span></button>
+    </form>
+    <section aria-live="polite" aria-label="Model output">
+      <div class="small">Predicted dataset label</div>
+      <div class="row"><div id="label">—</div><span id="margin"></span></div>
+      <p id="note"></p>
+      <div id="axis" class="scale"><span>← FAKE</span><span>REAL →</span></div>
+      <div id="weights"></div>
+    </section>
+  </div>
+  <footer><span>TF-IDF · Class-balanced logistic regression</span><span id="version">Local inference</span></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const input=byId('headline'), submit=byId('run'), note=byId('note'), weights=byId('weights');
+const examples=[input.value,'Shocking secret affair sparks divorce rumors','Qzxwjk Vvzyyqq'];
+const signed=x=>(x>0?'+':'')+x.toFixed(3);
+let revision=0;
+function clear(message){
+  revision++;
+  byId('label').textContent='—'; byId('margin').textContent='';
+  byId('axis').style.display='none'; weights.replaceChildren();
+  byId('count').textContent=input.value.length+' / 300'; note.textContent=message;
+  submit.disabled=!input.value.trim();
+}
+function render(data){
+  byId('version').textContent='Local model · '+data.model_version;
+  byId('label').textContent=data.label;
+  if(data.label==='ABSTAIN'){
+    note.textContent='No terms matched the training vocabulary. Try a more descriptive headline.';
+    return;
+  }
+  byId('margin').textContent='Margin '+signed(data.margin);
+  note.textContent='Showing '+data.contributions.length+' of '+data.matched_terms+
+    ' matched terms. The margin includes the intercept and all terms. It is not a probability.';
+  byId('axis').style.display='flex';
+  const max=Math.max(...data.contributions.map(t=>Math.abs(t.weight)),0.000001);
+  for(const entry of data.contributions){
+    const row=document.createElement('div');row.className='item';
+    const term=document.createElement('span');term.textContent=term.title=entry.term;
+    const track=document.createElement('div');track.className='track';
+    const bar=document.createElement('div');bar.className='bar';
+    bar.style.width=(49*Math.abs(entry.weight)/max)+'%';
+    bar.style[entry.weight>=0?'left':'right']='50%';
+    bar.style.background=entry.weight>=0?'var(--positive)':'var(--negative)';
+    const value=document.createElement('b');value.textContent=signed(entry.weight);
+    value.style.color=bar.style.background;
+    track.append(bar);row.append(term,track,value);weights.append(row);
+  }
+}
+async function predict(){
+  clear('Evaluating…');
+  if(!input.value.trim()){note.textContent='Enter a headline.';return;}
+  const current=revision; submit.disabled=true;
+  try{
+    const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:input.value})});
+    if(!response.ok) throw Error();
+    const data=await response.json();
+    if(current===revision) render(data);
+  }catch{
+    if(current===revision) clear('Prediction failed. Check the local service and try again.');
+  }finally{if(current===revision) submit.disabled=false;}
+}
+input.addEventListener('input',()=>clear('Run the model to inspect this wording.'));
+byId('form').addEventListener('submit',event=>{event.preventDefault();predict()});
+document.querySelectorAll('[data-example]').forEach(button=>button.addEventListener('click',()=>{
+  input.value=examples[button.dataset.example];predict();
+}));
+predict();
+</script>
+</body>
+</html>

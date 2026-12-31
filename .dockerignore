@@ -1,0 +1,7 @@
+*
+!requirements*.txt
+!src/
+!src/*.py
+!src/demo.html
+!dataset.zip
+src/__pycache__/

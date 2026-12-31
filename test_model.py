@@ -7,8 +7,9 @@ from src.model import load_data, split_data, unique_titles
 
 class TitleTests(unittest.TestCase):
     def test_normalization_and_conflicting_labels(self):
-        raw = pd.DataFrame({"title": [" A   B", "a b", "x", "X", "", None],
-                            "real": [1, 1, 0, 1, 0, 1]})
+        raw = pd.DataFrame(
+            {"title": [" A   B", "a b", "x", "X", "", None], "real": [1, 1, 0, 1, 0, 1]}
+        )
         clean = unique_titles(raw)
         self.assertEqual(clean.key.tolist(), ["a b"])
         self.assertEqual(clean.real.tolist(), [1])

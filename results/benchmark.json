@@ -1,0 +1,844 @@
+{
+  "archive_sha256": "30c1c312c587e3a9c43729818aa8f195ae9ad6cfe80061e5005d5d9c90370a73",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "tldextract": "5.3.0",
+    "torch": "2.8.0+cpu"
+  },
+  "raw_rows": 23196,
+  "unique_titles": 21593,
+  "evaluated_rows": 21266,
+  "domains": 2202,
+  "labels": [
+    "FAKE",
+    "REAL"
+  ],
+  "seed": 42,
+  "folds": 5,
+  "random": {
+    "pooled": {
+      "Majority": {
+        "accuracy": 0.767798,
+        "macro_f1": 0.434325,
+        "fake_recall": 0.0,
+        "confusion_matrix": [
+          [
+            0,
+            4938
+          ],
+          [
+            0,
+            16328
+          ]
+        ]
+      },
+      "Multinomial NB": {
+        "accuracy": 0.816044,
+        "macro_f1": 0.637626,
+        "fake_recall": 0.246254,
+        "confusion_matrix": [
+          [
+            1216,
+            3722
+          ],
+          [
+            190,
+            16138
+          ]
+        ]
+      },
+      "Balanced logistic regression": {
+        "accuracy": 0.815292,
+        "macro_f1": 0.75764,
+        "fake_recall": 0.705346,
+        "confusion_matrix": [
+          [
+            3483,
+            1455
+          ],
+          [
+            2473,
+            13855
+          ]
+        ]
+      },
+      "TextCNN": {
+        "accuracy": 0.758253,
+        "macro_f1": 0.703287,
+        "fake_recall": 0.705954,
+        "confusion_matrix": [
+          [
+            3486,
+            1452
+          ],
+          [
+            3689,
+            12639
+          ]
+        ]
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 17012,
+        "test_rows": 4254,
+        "test_domains": 866,
+        "shared_domains": 590,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767748,
+            "macro_f1": 0.434309,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                988
+              ],
+              [
+                0,
+                3266
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.809591,
+            "macro_f1": 0.623188,
+            "fake_recall": 0.228745,
+            "confusion_matrix": [
+              [
+                226,
+                762
+              ],
+              [
+                48,
+                3218
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.80724,
+            "macro_f1": 0.744659,
+            "fake_recall": 0.672065,
+            "confusion_matrix": [
+              [
+                664,
+                324
+              ],
+              [
+                496,
+                2770
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.77292,
+            "macro_f1": 0.704757,
+            "fake_recall": 0.629555,
+            "confusion_matrix": [
+              [
+                622,
+                366
+              ],
+              [
+                600,
+                2666
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train_rows": 17013,
+        "test_rows": 4253,
+        "test_domains": 851,
+        "shared_domains": 564,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767929,
+            "macro_f1": 0.434366,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                987
+              ],
+              [
+                0,
+                3266
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.813073,
+            "macro_f1": 0.630875,
+            "fake_recall": 0.238095,
+            "confusion_matrix": [
+              [
+                235,
+                752
+              ],
+              [
+                43,
+                3223
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.823184,
+            "macro_f1": 0.765235,
+            "fake_recall": 0.703141,
+            "confusion_matrix": [
+              [
+                694,
+                293
+              ],
+              [
+                459,
+                2807
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.711498,
+            "macro_f1": 0.670262,
+            "fake_recall": 0.771023,
+            "confusion_matrix": [
+              [
+                761,
+                226
+              ],
+              [
+                1001,
+                2265
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train_rows": 17013,
+        "test_rows": 4253,
+        "test_domains": 832,
+        "shared_domains": 577,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767929,
+            "macro_f1": 0.434366,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                987
+              ],
+              [
+                0,
+                3266
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.819892,
+            "macro_f1": 0.644572,
+            "fake_recall": 0.253293,
+            "confusion_matrix": [
+              [
+                250,
+                737
+              ],
+              [
+                29,
+                3237
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.817541,
+            "macro_f1": 0.759229,
+            "fake_recall": 0.701114,
+            "confusion_matrix": [
+              [
+                692,
+                295
+              ],
+              [
+                481,
+                2785
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.777804,
+            "macro_f1": 0.719727,
+            "fake_recall": 0.695035,
+            "confusion_matrix": [
+              [
+                686,
+                301
+              ],
+              [
+                644,
+                2622
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "train_rows": 17013,
+        "test_rows": 4253,
+        "test_domains": 871,
+        "shared_domains": 574,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767693,
+            "macro_f1": 0.434291,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                988
+              ],
+              [
+                0,
+                3265
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.823184,
+            "macro_f1": 0.657727,
+            "fake_recall": 0.275304,
+            "confusion_matrix": [
+              [
+                272,
+                716
+              ],
+              [
+                36,
+                3229
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.81613,
+            "macro_f1": 0.760693,
+            "fake_recall": 0.720648,
+            "confusion_matrix": [
+              [
+                712,
+                276
+              ],
+              [
+                506,
+                2759
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.767223,
+            "macro_f1": 0.713692,
+            "fake_recall": 0.720648,
+            "confusion_matrix": [
+              [
+                712,
+                276
+              ],
+              [
+                714,
+                2551
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "train_rows": 17013,
+        "test_rows": 4253,
+        "test_domains": 835,
+        "shared_domains": 577,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767693,
+            "macro_f1": 0.434291,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                988
+              ],
+              [
+                0,
+                3265
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.814484,
+            "macro_f1": 0.631251,
+            "fake_recall": 0.23583,
+            "confusion_matrix": [
+              [
+                233,
+                755
+              ],
+              [
+                34,
+                3231
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.812368,
+            "macro_f1": 0.758198,
+            "fake_recall": 0.729757,
+            "confusion_matrix": [
+              [
+                721,
+                267
+              ],
+              [
+                531,
+                2734
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.761815,
+            "macro_f1": 0.707697,
+            "fake_recall": 0.713563,
+            "confusion_matrix": [
+              [
+                705,
+                283
+              ],
+              [
+                730,
+                2535
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "domain": {
+    "pooled": {
+      "Majority": {
+        "accuracy": 0.767798,
+        "macro_f1": 0.434325,
+        "fake_recall": 0.0,
+        "confusion_matrix": [
+          [
+            0,
+            4938
+          ],
+          [
+            0,
+            16328
+          ]
+        ]
+      },
+      "Multinomial NB": {
+        "accuracy": 0.814869,
+        "macro_f1": 0.634502,
+        "fake_recall": 0.242001,
+        "confusion_matrix": [
+          [
+            1195,
+            3743
+          ],
+          [
+            194,
+            16134
+          ]
+        ]
+      },
+      "Balanced logistic regression": {
+        "accuracy": 0.809602,
+        "macro_f1": 0.750129,
+        "fake_recall": 0.692791,
+        "confusion_matrix": [
+          [
+            3421,
+            1517
+          ],
+          [
+            2532,
+            13796
+          ]
+        ]
+      },
+      "TextCNN": {
+        "accuracy": 0.733377,
+        "macro_f1": 0.682027,
+        "fake_recall": 0.713852,
+        "confusion_matrix": [
+          [
+            3525,
+            1413
+          ],
+          [
+            4257,
+            12071
+          ]
+        ]
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 17013,
+        "test_rows": 4253,
+        "test_domains": 432,
+        "shared_domains": 0,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767929,
+            "macro_f1": 0.434366,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                987
+              ],
+              [
+                0,
+                3266
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.820362,
+            "macro_f1": 0.655742,
+            "fake_recall": 0.277609,
+            "confusion_matrix": [
+              [
+                274,
+                713
+              ],
+              [
+                51,
+                3215
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.79826,
+            "macro_f1": 0.741347,
+            "fake_recall": 0.70922,
+            "confusion_matrix": [
+              [
+                700,
+                287
+              ],
+              [
+                571,
+                2695
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.71479,
+            "macro_f1": 0.670056,
+            "fake_recall": 0.746707,
+            "confusion_matrix": [
+              [
+                737,
+                250
+              ],
+              [
+                963,
+                2303
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train_rows": 17014,
+        "test_rows": 4252,
+        "test_domains": 441,
+        "shared_domains": 0,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767874,
+            "macro_f1": 0.434349,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                987
+              ],
+              [
+                0,
+                3265
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.809031,
+            "macro_f1": 0.609876,
+            "fake_recall": 0.203647,
+            "confusion_matrix": [
+              [
+                201,
+                786
+              ],
+              [
+                26,
+                3239
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.810913,
+            "macro_f1": 0.741615,
+            "fake_recall": 0.631206,
+            "confusion_matrix": [
+              [
+                623,
+                364
+              ],
+              [
+                440,
+                2825
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.765992,
+            "macro_f1": 0.70145,
+            "fake_recall": 0.64843,
+            "confusion_matrix": [
+              [
+                640,
+                347
+              ],
+              [
+                648,
+                2617
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train_rows": 17013,
+        "test_rows": 4253,
+        "test_domains": 441,
+        "shared_domains": 0,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767929,
+            "macro_f1": 0.434366,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                987
+              ],
+              [
+                0,
+                3266
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.818011,
+            "macro_f1": 0.648159,
+            "fake_recall": 0.265451,
+            "confusion_matrix": [
+              [
+                262,
+                725
+              ],
+              [
+                49,
+                3217
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.804138,
+            "macro_f1": 0.743797,
+            "fake_recall": 0.68693,
+            "confusion_matrix": [
+              [
+                678,
+                309
+              ],
+              [
+                524,
+                2742
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.708441,
+            "macro_f1": 0.666068,
+            "fake_recall": 0.758865,
+            "confusion_matrix": [
+              [
+                749,
+                238
+              ],
+              [
+                1002,
+                2264
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "train_rows": 17013,
+        "test_rows": 4253,
+        "test_domains": 411,
+        "shared_domains": 0,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767693,
+            "macro_f1": 0.434291,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                988
+              ],
+              [
+                0,
+                3265
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.816365,
+            "macro_f1": 0.639256,
+            "fake_recall": 0.248988,
+            "confusion_matrix": [
+              [
+                246,
+                742
+              ],
+              [
+                39,
+                3226
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.826946,
+            "macro_f1": 0.775822,
+            "fake_recall": 0.752024,
+            "confusion_matrix": [
+              [
+                743,
+                245
+              ],
+              [
+                491,
+                2774
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.729603,
+            "macro_f1": 0.683646,
+            "fake_recall": 0.75,
+            "confusion_matrix": [
+              [
+                741,
+                247
+              ],
+              [
+                903,
+                2362
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "train_rows": 17011,
+        "test_rows": 4255,
+        "test_domains": 477,
+        "shared_domains": 0,
+        "scores": {
+          "Majority": {
+            "accuracy": 0.767568,
+            "macro_f1": 0.434251,
+            "fake_recall": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                989
+              ],
+              [
+                0,
+                3266
+              ]
+            ]
+          },
+          "Multinomial NB": {
+            "accuracy": 0.810576,
+            "macro_f1": 0.617001,
+            "fake_recall": 0.214358,
+            "confusion_matrix": [
+              [
+                212,
+                777
+              ],
+              [
+                29,
+                3237
+              ]
+            ]
+          },
+          "Balanced logistic regression": {
+            "accuracy": 0.807756,
+            "macro_f1": 0.747163,
+            "fake_recall": 0.68453,
+            "confusion_matrix": [
+              [
+                677,
+                312
+              ],
+              [
+                506,
+                2760
+              ]
+            ]
+          },
+          "TextCNN": {
+            "accuracy": 0.748061,
+            "macro_f1": 0.687991,
+            "fake_recall": 0.665319,
+            "confusion_matrix": [
+              [
+                658,
+                331
+              ],
+              [
+                741,
+                2525
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
