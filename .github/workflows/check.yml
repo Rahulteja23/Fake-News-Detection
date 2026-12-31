@@ -32,6 +32,13 @@ jobs:
         run: |
           docker run --detach --name headline-test --publish 127.0.0.1:8123:8000 headline-lab:test
           trap 'docker logs headline-test; docker rm -f headline-test' EXIT
-          curl -fsS --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8123/health
+          # Docker can accept a connection before the app has loaded its model.
+          curl -fsS --retry 20 --retry-all-errors --retry-delay 2 --max-time 5 \
+            --output health.json http://127.0.0.1:8123/health
+          python -c 'import json; d=json.load(open("health.json")); assert d["status"] == "ready" and d["train_rows"] > 0'
+          curl -fsS http://127.0.0.1:8123/ --output demo.html
+          grep -q '<title>' demo.html
+          curl -fsS -H "Content-Type: application/json" --data '{"text":"Two teams meet in the finals"}' http://127.0.0.1:8123/predict \
+            | python -c 'import json,sys; d=json.load(sys.stdin); assert d["label"] in ("FAKE", "REAL") and d["matched_terms"] > 0'
           curl -fsS -H "Content-Type: application/json" --data '{"text":"Qzxwjk Vvzyyqq"}' http://127.0.0.1:8123/predict \
             | python -c 'import json,sys; assert json.load(sys.stdin)["label"] == "ABSTAIN"'
