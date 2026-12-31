@@ -70,6 +70,19 @@ footer{margin:24px 0 0;border-top:1px solid var(--line);padding-top:16px;text-tr
   </div>
   <footer><span>TF-IDF · Class-balanced logistic regression</span><span id="version">Local inference</span></footer>
 </main>
+<!-- inference:start -->
+<script>
+async function requestPrediction(text) {
+  const response = await fetch('/predict', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({text})
+  });
+  if (!response.ok) throw Error();
+  return response.json();
+}
+</script>
+<!-- inference:end -->
 <script>
 const byId=id=>document.getElementById(id);
 const input=byId('headline'), submit=byId('run'), note=byId('note'), weights=byId('weights');
@@ -113,9 +126,7 @@ async function predict(){
   if(!input.value.trim()){note.textContent='Enter a headline.';return;}
   const current=revision; submit.disabled=true;
   try{
-    const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:input.value})});
-    if(!response.ok) throw Error();
-    const data=await response.json();
+    const data=await requestPrediction(input.value);
     if(current===revision) render(data);
   }catch{
     if(current===revision) clear('Prediction failed. Check the local service and try again.');

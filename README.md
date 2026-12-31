@@ -2,6 +2,8 @@
 
 **Does a neural network beat a linear model on headlines from new domains?** In this experiment, class-balanced logistic regression reached **0.750 macro-F1** on unseen source domains. A small PyTorch text CNN scored **0.682**. The local demo uses the linear model and shows which terms drive its predictions.
 
+**[Download the offline demo](results/HeadlineLab.zip?raw=true)** · Unzip the file and open `HeadlineLab.html` in a modern browser. Try your own headline or select **Unknown words** to see the model abstain. Inference runs on your device. You need no installation, account or network connection after downloading.
+
 [Evaluation code](src/benchmark.py) · [All ten folds](results/benchmark.json) · [PyTorch model](src/cnn.py) · [FastAPI service](src/api.py) · [Tests](test_evaluation.py)
 
 ![The running demo shows the predicted dataset label, a signed margin and the five words with the largest contributions.](results/demo.png)
@@ -21,7 +23,7 @@ Each model received the same 21,266 headlines under two five-fold splits. Every 
 
 Naive Bayes had the highest accuracy but missed 3,743 of 4,938 FAKE-labelled rows. Compared with logistic regression, the CNN recovered 104 additional FAKE examples and falsely flagged 1,725 additional REAL examples. This trade-off matters if every flag takes human time to review.
 
-## Run locally
+## Run the API locally
 
 Use Python 3.12 in a fresh virtual environment. From the repository root, run
 
@@ -46,6 +48,19 @@ docker run --rm -p 127.0.0.1:8000:8000 headline-lab
 ```
 
 The build stage trains the linear model. The final image runs as a non-root user and contains the API, demo and exported JSON weights. The archive and PyTorch stay outside the runtime image.
+
+## Verify the offline demo
+
+The [browser scorer](src/offline.js) uses the same vocabulary, IDF values, coefficients and intercept as the API. It counts words, applies TF-IDF and L2 normalization, then ranks the terms by their absolute contribution. Only the fitted parameters and interface ship in the [ZIP](results/HeadlineLab.zip). No training rows are included.
+
+After training the model above, use Python 3.12 and Node.js (tested with Node 24) to run
+
+```bash
+python -m src.check_offline
+python -m src.offline
+```
+
+The [comparison](src/check_offline.py) checks the bundled page against its source and compares JavaScript with Python on all 4,253 held-out titles and four edge cases. It checks labels, matched terms, margins within 0.00001 and the bundled model's five strongest contributions. The second command builds a fresh `artifacts/HeadlineLab.zip`. Browser and Python Unicode handling may differ on inputs outside this sample.
 
 ## Repeat the comparison
 

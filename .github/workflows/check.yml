@@ -26,6 +26,11 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip check
           python -m unittest -v
+      - name: Compare the packaged JavaScript model with Python on held-out titles
+        run: |
+          node --version
+          python -m src.train
+          python -m src.check_offline
       - name: Build the local image and check the exported model
         run: docker build --tag headline-lab:test .
       - name: Exercise the HTTP service
