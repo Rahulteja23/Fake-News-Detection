@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.pipeline import Pipeline
 
 from .benchmark import prepare, splits
 from .inference import DEFAULT_MODEL, SCHEMA, Predictor
@@ -49,6 +50,7 @@ def train(output):
         f"Model {restored.version} trained on {len(train)} rows. "
         f"Verified {len(test)} held-out decision scores."
     )
+    return Pipeline([("tfidf", vectorizer), ("classifier", model)]), test
 
 
 if __name__ == "__main__":

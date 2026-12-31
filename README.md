@@ -1,5 +1,9 @@
 # Headline lab
 
+**[Try the deployed model](https://headline-lab-rahulteja23.vercel.app/)** · [Health check](https://headline-lab-rahulteja23.vercel.app/api/health) · [Daily checks](https://github.com/Rahulteja23/Fake-News-Detection/actions/workflows/monitor.yml) · [Retraining](https://github.com/Rahulteja23/Fake-News-Detection/actions/workflows/retrain.yml) · [Operations guide](ops/README.md)
+
+Use public examples on the hosted service. For local inference, the offline demo below runs entirely in your browser.
+
 **Does a neural network beat a linear model on headlines from new domains?** In this experiment, class-balanced logistic regression reached **0.750 macro-F1** on unseen source domains. A small PyTorch text CNN scored **0.682**. The local demo uses the linear model and shows which terms drive its predictions.
 
 **[Download the offline demo](results/HeadlineLab.zip?raw=true)** · Unzip the file and open `HeadlineLab.html` in a modern browser. Try your own headline or select **Unknown words** to see the model abstain. Inference runs on your device. You need no installation, account or network connection after downloading.

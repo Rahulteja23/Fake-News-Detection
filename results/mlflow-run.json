@@ -1,0 +1,30 @@
+{
+  "run_id": "9ba662b5b1334b88b7dd398846ef28a6",
+  "model_name": "headline-domain-lr",
+  "model_sha256": "bb5ccde0ba2ae627e63d0d6e4d40296d69a49aa727a273f94f1bcdc8c57aea6f",
+  "parameters": {
+    "seed": 42,
+    "fold": 1,
+    "split": "stratified-group-by-source",
+    "class_weight": "balanced",
+    "dataset_sha256": "30c1c312c587e3a9c43729818aa8f195ae9ad6cfe80061e5005d5d9c90370a73",
+    "revision": "local",
+    "min_macro_f1": 0.7,
+    "min_fake_recall": 0.55,
+    "min_coverage": 0.98
+  },
+  "metrics": {
+    "macro_f1": 0.7414873430145258,
+    "fake_recall": 0.7092198581560284,
+    "coverage": 0.9990594874206442,
+    "train_rows": 17013,
+    "test_rows": 4253,
+    "test_domains": 432,
+    "abstentions": 4
+  },
+  "gate_passed": true,
+  "mlflow_version": "3.19.0",
+  "workflow_run": null,
+  "registry_version": "3",
+  "alias": "candidate"
+}

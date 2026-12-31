@@ -31,6 +31,8 @@ jobs:
           node --version
           python -m src.train
           python -m src.check_offline
+          python -m src.package_web
+          node monitor/test_service.cjs
       - name: Build the local image and check the exported model
         run: docker build --tag headline-lab:test .
       - name: Exercise the HTTP service

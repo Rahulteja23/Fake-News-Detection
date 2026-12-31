@@ -1,0 +1,257 @@
+{
+  "observed_utc": "2026-12-31T06:36:09+00:00",
+  "endpoint": "https://headline-lab-rahulteja23.vercel.app",
+  "expected_model": "bb5ccde0ba2a",
+  "probes": 35,
+  "unexpected": 0,
+  "prediction_samples": 21,
+  "median_roundtrip_ms": 3614.58,
+  "p95_roundtrip_ms": 4914.21,
+  "measurements": [
+    {
+      "case": "ready",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.095,
+      "roundtrip_ms": 4643.57
+    },
+    {
+      "case": "ordinary",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.112,
+      "roundtrip_ms": 4072.37
+    },
+    {
+      "case": "rumour",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.145,
+      "roundtrip_ms": 3407.29
+    },
+    {
+      "case": "unknown",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.082,
+      "roundtrip_ms": 4362.67
+    },
+    {
+      "case": "empty",
+      "ok": true,
+      "status": 422,
+      "server_ms": 0.044,
+      "roundtrip_ms": 4502.6
+    },
+    {
+      "case": "ready",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.105,
+      "roundtrip_ms": 3265.84
+    },
+    {
+      "case": "ordinary",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.088,
+      "roundtrip_ms": 3123.25
+    },
+    {
+      "case": "rumour",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.08,
+      "roundtrip_ms": 3593.76
+    },
+    {
+      "case": "unknown",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.052,
+      "roundtrip_ms": 4198.91
+    },
+    {
+      "case": "empty",
+      "ok": true,
+      "status": 422,
+      "server_ms": 0.041,
+      "roundtrip_ms": 3404.11
+    },
+    {
+      "case": "ready",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.096,
+      "roundtrip_ms": 3369.42
+    },
+    {
+      "case": "ordinary",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.121,
+      "roundtrip_ms": 4008.03
+    },
+    {
+      "case": "rumour",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.105,
+      "roundtrip_ms": 3634.91
+    },
+    {
+      "case": "unknown",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.044,
+      "roundtrip_ms": 3652.68
+    },
+    {
+      "case": "empty",
+      "ok": true,
+      "status": 422,
+      "server_ms": 0.033,
+      "roundtrip_ms": 2807.63
+    },
+    {
+      "case": "ready",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.086,
+      "roundtrip_ms": 3010.41
+    },
+    {
+      "case": "ordinary",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.083,
+      "roundtrip_ms": 3465.82
+    },
+    {
+      "case": "rumour",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.105,
+      "roundtrip_ms": 2938.97
+    },
+    {
+      "case": "unknown",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.047,
+      "roundtrip_ms": 3289.92
+    },
+    {
+      "case": "empty",
+      "ok": true,
+      "status": 422,
+      "server_ms": 0.054,
+      "roundtrip_ms": 2765.91
+    },
+    {
+      "case": "ready",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.072,
+      "roundtrip_ms": 3051.16
+    },
+    {
+      "case": "ordinary",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.112,
+      "roundtrip_ms": 3536.1
+    },
+    {
+      "case": "rumour",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.093,
+      "roundtrip_ms": 2960.17
+    },
+    {
+      "case": "unknown",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.05,
+      "roundtrip_ms": 3614.58
+    },
+    {
+      "case": "empty",
+      "ok": true,
+      "status": 422,
+      "server_ms": 0.046,
+      "roundtrip_ms": 3917.14
+    },
+    {
+      "case": "ready",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.069,
+      "roundtrip_ms": 3340.28
+    },
+    {
+      "case": "ordinary",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.111,
+      "roundtrip_ms": 3331.61
+    },
+    {
+      "case": "rumour",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.095,
+      "roundtrip_ms": 4947.52
+    },
+    {
+      "case": "unknown",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.044,
+      "roundtrip_ms": 4677.12
+    },
+    {
+      "case": "empty",
+      "ok": true,
+      "status": 422,
+      "server_ms": 0.03,
+      "roundtrip_ms": 3593.87
+    },
+    {
+      "case": "ready",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.07,
+      "roundtrip_ms": 3130.19
+    },
+    {
+      "case": "ordinary",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.112,
+      "roundtrip_ms": 3560.74
+    },
+    {
+      "case": "rumour",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.077,
+      "roundtrip_ms": 4042.93
+    },
+    {
+      "case": "unknown",
+      "ok": true,
+      "status": 200,
+      "server_ms": 0.043,
+      "roundtrip_ms": 4914.21
+    },
+    {
+      "case": "empty",
+      "ok": true,
+      "status": 422,
+      "server_ms": 0.033,
+      "roundtrip_ms": 4068.7
+    }
+  ]
+}
